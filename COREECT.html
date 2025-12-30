@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Shriya!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fff5f7; --pink: #ff8fa3; --dark: #1a1a2e; }
+        body, html { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; background: var(--bg); overflow-x: hidden; }
+        
+        /* Flying Hearts */
+        .heart { position: fixed; color: var(--pink); font-size: 20px; z-index: 999; pointer-events: none; animation: fly 6s linear infinite; }
+        @keyframes fly {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        section { min-height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        #hero { display: flex; background: var(--dark); color: white; }
+        
+        .year { font-size: 5rem; font-weight: 800; color: var(--pink); margin: 0; }
+        .card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 400px; border: 2px solid var(--pink); }
+
+        /* Flip Cards */
+        .flip-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .flip-card { width: 150px; height: 190px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; display: flex; align-items: center; justify-content: center; padding: 15px; font-weight: bold; }
+        .flip-card-front { background: var(--pink); color: white; font-size: 0.9rem; }
+        .flip-card-back { background: white; border: 2px solid var(--pink); transform: rotateY(180deg); font-size: 0.85rem; color: #444; }
+
+        /* Loader */
+        .spinner { width: 60px; height: 60px; border: 6px solid #f3f3f3; border-top: 6px solid var(--pink); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        button { background: var(--pink); color: white; border: none; padding: 15px 45px; border-radius: 30px; font-weight: bold; cursor: pointer; margin-top: 25px; font-size: 1.1rem; }
+        .prank-text { color: #d63031; font-weight: 700; font-size: 1.4rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="hero">
+        <h1 class="year">2026</h1>
+        <p>A SPECIAL JOURNEY FOR SHRIYA</p>
+        <button onclick="startExperience()">CLICK TO START</button>
+    </section>
+
+    <section id="flips">
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.8rem; color: #ff4d6d;">Tap to Open 🎁</h2>
+        <div class="flip-container">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">SEE A SURPRISE</div>
+                    <div class="flip-card-back">My pretty gurl Happy New yearr !!!</div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">A Gift Voucher</div>
+                    <div class="flip-card-back">'Me' Valid till my expiry</div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Flip to see nudes</div>
+                    <div class="flip-card-back">Hahaha havshiii !!! 😂</div>
+                </div>
+            </div>
+        </div>
+        <button onclick="nextPage('reasons')">Next ✨</button>
+    </section>
+
+    <section id="reasons">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--pink);">Shriya,</h2>
+            <p>You've been the best part of my 2024 and 2025. I have one confession to make...</p>
+            <button onclick="startPrank()">Confess</button>
+        </div>
+    </section>
+
+    <section id="prank">
+        <div class="card" style="border: 3px solid #d63031;">
+            <p class="prank-text">
+                Hey Shriya,<br><br>
+                I know this is not what u expected but this is what it is...<br><br>
+                I am breaking up !!
+            </p>
+        </div>
+    </section>
+
+    <section id="reveal">
+        <div class="card">
+            <h2 style="font-size: 2.2rem; color: #2ecc71;">Just joking babyyy!! 😂</h2>
+            <p>That was just a prank! Let's dive into 2026 to 2084 with min 11 kids 😂😂</p>
+            <button onclick="showLoading()">Continue</button>
+        </div>
+    </section>
+
+    <section id="loader">
+        <div class="spinner"></div>
+        <p style="margin-top: 20px;">Applying for 11 birth certificates... 👶</p>
+    </section>
+
+    <section id="final">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script'; font-size: 3rem; color: #ff4d6d;">Happy New Year!</h2>
+            <p>Thank you for being in my life from 2024. I love you forever. 🧿❤️💍</p>
+            <button onclick="location.reload()">Re-play</button>
+        </div>
+    </section>
+
+    <script>
+        // Floating Hearts
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 4 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 300);
+
+        const music = document.getElementById('bgMusic');
+
+        function startExperience() {
+            music.play();
+            nextPage('flips');
+        }
+
+        function startPrank() {
+            nextPage('prank');
+            // REDUCED TO 10 SECONDS
+            setTimeout(() => {
+                nextPage('reveal');
+            }, 10000);
+        }
+
+        function showLoading() {
+            nextPage('loader');
+            setTimeout(() => { nextPage('final'); }, 3000);
+        }
+
+        function nextPage(id) {
+            document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
